@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.routerUser = void 0;
+const express_1 = require("express");
+const UserController_1 = require("../controller/UserController");
+const routerUser = (0, express_1.Router)();
+exports.routerUser = routerUser;
+const userController = new UserController_1.UserController();
+routerUser.get("/users", userController.index);
+routerUser.post("/users", userController.store);
+routerUser.get("/users/:id", userController.show);
+routerUser.put("/users/:id", userController.update);
+routerUser.delete("/users/:id", userController.delete);

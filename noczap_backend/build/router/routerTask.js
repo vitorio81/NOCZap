@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.routerTask = void 0;
+const express_1 = require("express");
+const TaskController_1 = require("../controller/TaskController");
+const routerTask = (0, express_1.Router)();
+exports.routerTask = routerTask;
+const taskController = new TaskController_1.TaskController();
+routerTask.get("/tasks", taskController.index);
+routerTask.post("/tasks", taskController.store);
+routerTask.get("/tasks/:id", taskController.show);
+routerTask.put("/tasks/:id", taskController.update);
+routerTask.delete("/tasks/:id", taskController.delete);
